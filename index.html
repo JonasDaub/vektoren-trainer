@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vektoren Klausurtrainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: ruhig und ermutigend, wie gute Nachhilfe am Küchentisch
+IDEA: ein Mathe-Heft mit Karopapier, blauem Füller und rotem Korrekturstift
+PICTURE: ein drehbares 3D-Koordinatensystem auf Karopapier in jedem Thema
+COLOUR and TYPE: Füllerblau dominant, Papierweiß, Rotstift für Ergebnisse; Lexend, Caveat für Randnotizen
+LAYOUT: Themen-Leiste oben, je Thema Grafik groß, daneben Rechnung, darunter Merke, Fehler, Übung
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f9,#0c121b);--paper:light-dark(#ffffff,#131b27);--ink:light-dark(#16203a,#e6ecf6);
+--muted:light-dark(#566079,#9aa6ba);--line:light-dark(#d9dfe9,#263247);--karo:light-dark(#e7ecf5,#1a2434);
+--band:light-dark(#1f45b5,#142559);--blue:light-dark(#1f45b5,#8fb1ff);--blue-soft:light-dark(#e8eefd,#1a2849);
+--red:light-dark(#cc2239,#ff7f8c);--red-soft:light-dark(#fde8eb,#3b1b24);--green:light-dark(#0e7a46,#5ad495);
+--green-soft:light-dark(#e1f4e9,#14301f);--amber:light-dark(#b45800,#ffb562);--amber-soft:light-dark(#fdf0df,#3a2812)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+header{background:var(--band);color:#fff;padding:clamp(26px,4vw,48px) max(5vw,16px) 22px}
+header h1{font:700 clamp(30px,5vw,48px)/1.05 Lexend,sans-serif;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:62ch;opacity:.9}
+nav{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,12px);scrollbar-width:none}
+nav button{flex:none;font:500 15px Lexend,sans-serif;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer}
+nav button[aria-selected=true]{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 80px}
+section.pn{display:none}section.pn.on{display:block}
+h2{font:700 clamp(26px,3.6vw,36px)/1.1 Lexend,sans-serif;margin:30px 0 6px;text-wrap:balance}
+h3{font:600 20px/1.25 Lexend,sans-serif;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.4vw,22px);margin:16px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:clamp(300px,48vw,440px);background-color:var(--paper);background-image:linear-gradient(var(--karo) 1px,transparent 1px),linear-gradient(90deg,var(--karo) 1px,transparent 1px);background-size:18px 18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.fig .ov{position:absolute;inset:auto 12px 12px 12px;text-align:center;color:var(--muted);font-size:14px;pointer-events:none}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.hand{font:600 21px/1 Caveat,cursive;color:var(--red);margin-right:auto}
+.fig text{font:600 14px Lexend,system-ui,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.fig .axl{fill:var(--muted)}.axn{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:.55}.ax{stroke:var(--muted);stroke-width:1.4}.axh,.tk{fill:var(--muted)}
+.k-b{--c:var(--blue)}.k-r{--c:var(--red)}.k-g{--c:var(--green)}.k-a{--c:var(--amber)}.k-m{--c:var(--muted)}
+.ln{fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round}.ln.thin{stroke-width:1.6}.dsh{stroke-dasharray:7 6}
+.pl{fill:var(--c);fill-opacity:.13;stroke:var(--c);stroke-width:1.3}.pg{stroke:var(--c);stroke-opacity:.28;stroke-width:1}
+.po{fill:var(--c);fill-opacity:.15;stroke:var(--c);stroke-width:2;stroke-linejoin:round}.ah{fill:var(--c)}.pt{fill:var(--c);stroke:var(--paper);stroke-width:2}.tl{fill:var(--c)}
+.v{display:inline-flex;flex-direction:column;vertical-align:middle;position:relative;padding:2px 8px;margin:2px;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
+.v::before,.v::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:1.6px solid currentColor}
+.v::before{left:0;border-right:0;border-radius:9px 0 0 9px}.v::after{right:0;border-left:0;border-radius:0 9px 9px 0}
+.v i{font-style:normal;white-space:nowrap}
+.vx{position:relative;display:inline-block;font-style:italic;padding-top:.15em}
+.vx::after{content:"";position:absolute;left:5%;right:-2%;top:-.02em;height:.42em;background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M0 4h18M14 1l4 3-4 3' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E")}
+.fq{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.9em;margin:0 2px}.fq i{font-style:normal;padding:0 2px}.fq i+i{border-top:1.4px solid currentColor}
+.m{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:8px 0;font-variant-numeric:tabular-nums}
+.big{font-size:18px}
+.rows{display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:10px 12px;background:var(--bg);border-radius:10px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.rows>div{white-space:nowrap}
+.rule,.trap,.tip{border-radius:12px;padding:12px 16px;margin:14px 0}
+.rule{background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 35%,transparent)}
+.trap{background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.tip{background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 35%,transparent)}
+.rule>b,.trap>b,.tip>b{display:block;font-weight:600;margin-bottom:2px}
+.rule>b{color:var(--blue)}.trap>b{color:var(--red)}.tip>b{color:var(--green)}
+.rule p,.trap p,.tip p{margin:4px 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.b{font:500 15px Lexend,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.b:hover{border-color:var(--blue)}.b.pri{background:var(--blue);border-color:var(--blue);color:var(--paper)}.b.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.b.sm{min-height:38px;padding:0 11px;font-size:14px}.b:disabled{opacity:.55;cursor:default}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:14px 0}
+.grid3>.rule,.grid3>.trap,.grid3>.tip{margin:0}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tile .nr{font:600 22px/1 Caveat,cursive;color:var(--red)}
+.tile p{margin:0;color:var(--muted);font-size:15px}
+.tile .b{margin-top:auto;align-self:flex-start}
+.pin{display:flex;align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}
+.pin b{width:22px}
+input,select{font:500 16px Lexend,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:0 10px}
+.pin input{width:68px;text-align:center}
+input.ok,select.ok{border-color:var(--green);background:var(--green-soft)}input.no,select.no{border-color:var(--red);background:var(--red-soft)}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px;padding:0;border:0;background:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px;color:var(--muted)}
+.chip b{display:block;color:var(--ink);font-size:17px;font-weight:600}.chip.good b{color:var(--green)}.chip.bad b{color:var(--red)}
+.prac{background:var(--paper);border:2px dashed var(--line);border-radius:16px;padding:clamp(14px,2.4vw,22px);margin:18px 0}
+.prac>h3::before{content:"Übung · ";color:var(--red)}
+.pf{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--muted)}
+.fld input{width:96px}
+.good{color:var(--green);font-weight:600}.bad{color:var(--red);font-weight:600}
+.sol{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
+.stp{border-left:3px solid var(--blue);padding:2px 0 2px 14px;margin:14px 0}
+.stp-t{font-weight:600;color:var(--blue);margin-top:10px}
+.yes{color:var(--green);font-weight:500}.no{color:var(--red);font-weight:500}
+.res{background:var(--red-soft);border-radius:10px;padding:10px 14px}.res b{color:var(--red)}
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0;font-size:14px}
+.fbr{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:100%}
+.fcol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1 1 200px}
+.frow{display:flex;gap:10px;justify-content:center}
+.frow .fcol{flex:1 1 0}
+.fn{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;text-align:center;max-width:280px;transition:background .2s,border-color .2s}
+.fn.end{font-weight:600}.fn.on{border-color:var(--red);background:var(--red-soft)}
+.fl{font:600 19px/1 Caveat,cursive;color:var(--muted)}
+.eqs{display:flex;flex-direction:column;gap:6px;font-size:17px;padding:12px 14px;background:var(--bg);border-radius:12px;overflow-x:auto}
+.eqs>div{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.q .qq{font-weight:500;margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font:400 16px Lexend,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--green);background:var(--green-soft)}.opt.wrong{border-color:var(--red);background:var(--red-soft)}.opt:disabled{cursor:default}
+.why{margin:10px 0 0;color:var(--muted);font-size:15px}
+.score{position:sticky;bottom:10px;background:var(--band);color:#fff;border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.score button{font:500 14px Lexend,sans-serif;min-height:38px;border-radius:8px;border:1px solid #fff;background:none;color:#fff;padding:0 12px;cursor:pointer}
+footer{color:var(--muted);font-size:14px;margin-top:40px}
+@media(max-width:600px){.fld input{width:78px}.eqs{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Vektoren: Klausurtrainer</h1>
+<p>Klasse 12 Grundkurs, passend zum Vektoren-Kapitel im Lambacher Schweizer. Jedes Koordinatensystem kannst du mit dem Finger drehen, jede Übung neu würfeln.</p>
+</header>
+<nav class="scroll" role="tablist" aria-label="Themen">
+<button data-t="start">Start</button><button data-t="grund">Werkzeugkasten</button><button data-t="geraden">Geraden</button><button data-t="ebenen">Ebenen</button><button data-t="lage">Lagebeziehungen</button><button data-t="fehlend">Fehlende Zahl</button><button data-t="raute">Dreieck &amp; Raute</button><button data-t="test">Test</button>
+</nav>
+<main>
+
+<!-- START -->
+<section class="pn" id="p-start">
+<div class="two" style="margin-top:22px">
+<div><div class="fig" data-view="hero" data-label="Ebene E, Gerade g mit Schnittpunkt S und Gerade h parallel zu E"></div></div>
+<div>
+<h2 style="margin-top:0">So sieht Vektorrechnung aus</h2>
+<p class="lead">Links siehst du eine Ebene <b style="color:var(--blue)">E</b>, eine Gerade <b style="color:var(--red)">g</b>, die E im Punkt S durchstößt, und eine Gerade <b style="color:var(--amber)">h</b>, die parallel zu E verläuft. Genau solche Situationen kommen in der Klausur dran, nur eben als Rechnung.</p>
+<div class="rule"><b>Lernplan für die Klausur</b><p>Geh die Reiter einfach von links nach rechts durch. Erst der Werkzeugkasten (die Grundrechnungen), dann Geraden, Ebenen, Lagebeziehungen, die fehlende Zahl und Dreieck &amp; Raute. Zum Schluss der Test.</p></div>
+</div>
+</div>
+<h2>Deine 5 Klausurthemen</h2>
+<div class="grid3">
+<div class="tile"><span class="nr">Thema 1</span><h3>Lagebeziehungen</h3><p>Wie Geraden und Ebenen zueinander liegen können und wie man es rausfindet.</p><button class="b" data-go="lage">Üben</button></div>
+<div class="tile"><span class="nr">Thema 2</span><h3>Ebenengleichungen</h3><p>Parameterform, Normalenform und Koordinatenform aufstellen und umrechnen.</p><button class="b" data-go="ebenen">Üben</button></div>
+<div class="tile"><span class="nr">Thema 3</span><h3>Dreieck &amp; Raute</h3><p>Begründen, dass ein Dreieck gleichschenklig ist, und den 4. Punkt für eine Raute finden.</p><button class="b" data-go="raute">Üben</button></div>
+<div class="tile"><span class="nr">Thema 4</span><h3>Fehlende Zahl</h3><p>Zahl im Vektor so bestimmen, dass Geraden orthogonal oder parallel sind, dann Schnittpunkt.</p><button class="b" data-go="fehlend">Üben</button></div>
+<div class="tile"><span class="nr">Thema 5</span><h3>Geradengleichung</h3><p>Gerade durch zwei Punkte aufstellen und Punktprobe machen.</p><button class="b" data-go="geraden">Üben</button></div>
+<div class="tile"><span class="nr">Grundlage</span><h3>Werkzeugkasten</h3><p>Verbindungsvektor, Länge, Mittelpunkt, Skalarprodukt. Brauchst du überall.</p><button class="b" data-go="grund">Anfangen</button></div>
+</div>
+</section>
+
+<!-- GRUNDLAGEN -->
+<section class="pn" id="p-grund">
+<h2>Werkzeugkasten</h2>
+<p class="lead">Diese vier Rechnungen brauchst du in fast jeder Aufgabe. Ändere die Koordinaten von A und B und schau, was passiert.</p>
+<div class="card two">
+<div><div class="fig" data-view="grund" data-label="Punkte A und B mit Verbindungsvektor und Mittelpunkt"></div></div>
+<div>
+<div class="pin"><b style="color:var(--blue)">A</b><input type="number" id="ga0" value="1" aria-label="A x1"><input type="number" id="ga1" value="-2" aria-label="A x2"><input type="number" id="ga2" value="0" aria-label="A x3"></div>
+<div class="pin"><b style="color:var(--blue)">B</b><input type="number" id="gb0" value="3" aria-label="B x1"><input type="number" id="gb1" value="2" aria-label="B x2"><input type="number" id="gb2" value="4" aria-label="B x3"></div>
+<div id="g-out"></div>
+</div>
+</div>
+<div class="grid3">
+<div class="rule"><b>Verbindungsvektor</b><p>„Spitze minus Fuß“: <span class="vx">AB</span> = B − A. Er zeigt von A nach B.</p></div>
+<div class="rule"><b>Länge (Betrag)</b><p>|<span class="vx">v</span>| = √(v₁² + v₂² + v₃²). Die Länge der Strecke AB ist |<span class="vx">AB</span>|.</p></div>
+<div class="rule"><b>Mittelpunkt</b><p>M = ½ · (A + B), also jede Koordinate addieren und halbieren.</p></div>
+<div class="rule"><b>Skalarprodukt</b><p><span class="vx">a</span> · <span class="vx">b</span> = a₁b₁ + a₂b₂ + a₃b₃. Ist es <b>0</b>, stehen die Vektoren <b>senkrecht (orthogonal)</b>.</p></div>
+<div class="rule"><b>Parallel (kollinear)</b><p><span class="vx">b</span> = r · <span class="vx">a</span> mit demselben r in <b>allen drei</b> Zeilen. Beispiel: (−4 | 2 | −6) = −2 · (2 | −1 | 3).</p></div>
+<div class="trap"><b>Typischer Fehler</b><p>A − B statt B − A rechnen: dann zeigt der Vektor falsch herum. Und beim Quadrieren negativer Zahlen Klammern setzen: (−3)² = 9.</p></div>
+</div>
+<div class="prac" id="pr-grund"><h3>Vektor und Länge</h3></div>
+</section>
+
+<!-- GERADEN -->
+<section class="pn" id="p-geraden">
+<h2>Geradengleichung aufstellen</h2>
+<p class="lead">Eine Gerade ist „ein Startpunkt plus beliebig viele Schritte in eine Richtung“. Schieb den Regler und lauf mit X die Gerade entlang.</p>
+<div class="card two">
+<div><div class="fig" data-view="ger" data-label="Gerade g durch A und B, Punkt X wandert"></div></div>
+<div>
+<div class="m big">g: <span class="vx">x</span> = <span id="ger-A"></span> + t · <span id="ger-u"></span></div>
+<label for="gt">Parameter t = <b id="gt-v" style="color:var(--red)"></b></label>
+<input type="range" id="gt" min="-2" max="3" step="0.25" value="0.5">
+<div id="ger-out"></div>
+<p style="color:var(--muted);font-size:15px">t = 0 ergibt A, t = 1 ergibt B, t = 0,5 genau die Mitte, negative t liegen „hinter“ A.</p>
+</div>
+</div>
+<div class="grid3">
+<div class="rule"><b>Gerade durch A und B</b><p>g: <span class="vx">x</span> = <span class="vx">OA</span> + t · <span class="vx">AB</span></p><p><b style="display:inline;color:var(--ink)">Stützvektor</b> = Ortsvektor von A (die Koordinaten von A).<br><b style="display:inline;color:var(--ink)">Richtungsvektor</b> = B − A.</p></div>
+<div class="rule"><b>Punktprobe: liegt P auf g?</b><p>P gleich der Geradengleichung setzen, jede Zeile nach t auflösen. Kommt <b>überall dasselbe t</b> raus, liegt P auf g.</p></div>
+<div class="trap"><b>Typischer Fehler</b><p>B als Richtungsvektor nehmen. Richtung ist immer die <b>Differenz</b> B − A. Und: Es gibt unendlich viele richtige Gleichungen, z. B. mit B als Stützpunkt oder doppeltem Richtungsvektor.</p></div>
+</div>
+<div class="card">
+<h3>Beispiel Punktprobe mit der Geraden von oben</h3>
+<p>Liegt P(5 | 4 | 5) auf g? Und Q(5 | 4 | 6)?</p>
+<div class="two">
+<div class="rows"><div>P: I: 5 = 1 + 2t → t = 2</div><div>II: 4 = −2 + 3t → t = 2</div><div>III: 5 = 1 + 2t → t = 2</div><div class="yes">überall t = 2 → P liegt auf g ✓</div></div>
+<div class="rows"><div>Q: I: 5 = 1 + 2t → t = 2</div><div>II: 4 = −2 + 3t → t = 2</div><div>III: 6 = 1 + 2t → t = 2,5</div><div class="no">verschiedene t → Q liegt nicht auf g ✗</div></div>
+</div>
+</div>
+<div class="prac" id="pr-ger"><h3>Gerade durch zwei Punkte</h3></div>
+<div class="prac" id="pr-probe"><h3>Punktprobe</h3></div>
+</section>
+
+<!-- EBENEN -->
+<section class="pn" id="p-ebenen">
+<h2>Ebenen: drei Formen</h2>
+<p class="lead">Eine Ebene ist wie ein unendlich großes Blatt Papier im Raum. Es gibt drei Schreibweisen, die alle dieselbe Ebene beschreiben.</p>
+<div class="grid3">
+<div class="rule"><b>Parameterform</b><p>E: <span class="vx">x</span> = <span class="vx">p</span> + r · <span class="vx">u</span> + s · <span class="vx">v</span></p><p>Ein Punkt plus <b>zwei</b> Richtungen (Spannvektoren), die nicht parallel sind.</p></div>
+<div class="rule"><b>Normalenform</b><p>E: (<span class="vx">x</span> − <span class="vx">p</span>) · <span class="vx">n</span> = 0</p><p><span class="vx">n</span> ist der Normalenvektor: er steht senkrecht auf der Ebene.</p></div>
+<div class="rule"><b>Koordinatenform</b><p>E: n₁x₁ + n₂x₂ + n₃x₃ = d</p><p>Die Zahlen vor x₁, x₂, x₃ sind genau <span class="vx">n</span>. d bekommst du, indem du einen Punkt einsetzt.</p></div>
+</div>
+<div class="card">
+<h3>Aus drei Punkten alle drei Formen, Schritt für Schritt</h3>
+<div class="two">
+<div><div class="fig" data-view="eb" data-label="Ebene durch A, B und C mit Spannvektoren und Normalenvektor"></div></div>
+<div>
+<div class="m big" id="eb-q"></div>
+<div class="btnrow"><button class="b" id="eb-new">Neue Punkte</button></div>
+<p style="color:var(--muted);font-size:15px">Probier es zuerst selbst und trag deine Koordinatenform ein. Jedes Vielfache ist auch richtig.</p>
+<div class="pf" id="eb-in"><label class="fld">n₁<input id="ebn0" inputmode="decimal"></label><label class="fld">n₂<input id="ebn1" inputmode="decimal"></label><label class="fld">n₃<input id="ebn2" inputmode="decimal"></label><label class="fld">d<input id="ebd" inputmode="decimal"></label></div>
+<div class="btnrow"><button class="b pri" id="eb-chk">Prüfen</button></div>
+<div id="eb-fb" aria-live="polite"></div>
+</div>
+</div>
+<div id="eb-steps"></div>
+</div>
+<div class="grid3">
+<div class="tip"><b>Rückwärts: Koordinaten- zu Parameterform</b><p>Drei Punkte der Ebene suchen, z. B. Spurpunkte (zwei Koordinaten 0 setzen).</p><p>E: 2x₁ + x₂ + 2x₃ = 6 → S₁(3 | 0 | 0), S₂(0 | 6 | 0), S₃(0 | 0 | 3)</p><p>E: <span class="vx">x</span> = (3 | 0 | 0) + r · (−3 | 6 | 0) + s · (−3 | 0 | 3)</p></div>
+<div class="tip"><b>Koordinaten- zu Normalenform</b><p><span class="vx">n</span> direkt ablesen: (2 | 1 | 2). Einen Punkt nehmen, z. B. (3 | 0 | 0):</p><p>E: (<span class="vx">x</span> − (3 | 0 | 0)) · (2 | 1 | 2) = 0</p></div>
+<div class="trap"><b>Typische Fehler</b><p><span class="vx">n</span> muss auf <b>beiden</b> Spannvektoren senkrecht stehen: immer mit dem Skalarprodukt prüfen (beide = 0). Und d nicht raten, sondern einen Punkt einsetzen.</p></div>
+</div>
+</section>
+
+<!-- LAGE -->
+<section class="pn" id="p-lage">
+<h2>Lagebeziehungen</h2>
+<p class="lead">Wähle oben, was du vergleichen willst. Mit „Beispiel“ siehst du jeden Fall sofort gelöst. Mit „Übungsaufgabe“ rechnest du selbst und tippst dann.</p>
+<div class="btnrow" id="lmode"><button class="b on" data-m="gg">Gerade – Gerade</button><button class="b" data-m="ge">Gerade – Ebene</button><button class="b" data-m="ee">Ebene – Ebene</button></div>
+<div class="card two">
+<div>
+<h3>Lösungsschema</h3>
+<div class="flow" data-f="gg">
+<div class="fn" id="gg1">Richtungsvektoren Vielfache voneinander?</div>
+<div class="fbr">
+<div class="fcol"><span class="fl">ja</span><div class="fn" id="gg2">Punktprobe: liegt der Stützpunkt von h auf g?</div><div class="frow"><div class="fcol"><span class="fl">ja</span><div class="fn end" id="ggI">identisch</div></div><div class="fcol"><span class="fl">nein</span><div class="fn end" id="ggP">echt parallel</div></div></div></div>
+<div class="fcol"><span class="fl">nein</span><div class="fn" id="gg3">Gleichsetzen: ist das LGS lösbar?</div><div class="frow"><div class="fcol"><span class="fl">ja</span><div class="fn end" id="ggS">schneiden sich in S</div></div><div class="fcol"><span class="fl">nein</span><div class="fn end" id="ggW">windschief</div></div></div></div>
+</div>
+</div>
+<div class="flow" data-f="ge" hidden>
+<div class="fn" id="ge1">Zeilen von g in die Koordinatenform von E einsetzen, nach t auflösen</div>
+<div class="frow" style="width:100%"><div class="fcol"><span class="fl">genau ein t</span><div class="fn end" id="geS">schneiden sich in S</div></div><div class="fcol"><span class="fl">0 = 0 (immer wahr)</span><div class="fn end" id="geL">g liegt in E</div></div><div class="fcol"><span class="fl">falsch, z. B. 0 = 5</span><div class="fn end" id="geP">echt parallel</div></div></div>
+</div>
+<div class="flow" data-f="ee" hidden>
+<div class="fn" id="ee1">Normalenvektoren Vielfache voneinander?</div>
+<div class="fbr">
+<div class="fcol"><span class="fl">ja</span><div class="fn" id="ee2">Punkt von E₁ in E₂ einsetzen: stimmt es?</div><div class="frow"><div class="fcol"><span class="fl">ja</span><div class="fn end" id="eeI">identisch</div></div><div class="fcol"><span class="fl">nein</span><div class="fn end" id="eeP">echt parallel</div></div></div></div>
+<div class="fcol"><span class="fl">nein</span><div class="fn end" id="eeS">schneiden sich in einer Geraden</div></div>
+</div>
+</div>
+</div>
+<div><div class="fig" data-view="lage" data-label="Lage der beiden Objekte"><div class="ov" id="lhint">Erst rechnen und tippen, dann siehst du es hier in 3D.</div></div></div>
+</div>
+<div class="card">
+<div class="btnrow" id="lcases"></div>
+<div id="ltask"></div>
+<div id="lguess"></div>
+<div id="lfb" aria-live="polite"></div>
+<div id="lsol" class="sol" hidden></div>
+</div>
+</section>
+
+<!-- FEHLEND -->
+<section class="pn" id="p-fehlend">
+<h2>Die fehlende Zahl</h2>
+<p class="lead">Im Richtungsvektor von h fehlt eine Zahl k. Schieb k hin und her: nur bei einem Wert stehen die Geraden senkrecht und treffen sich.</p>
+<div class="card two">
+<div><div class="fig" data-view="fehl" data-label="Gerade g fest, Gerade h dreht sich mit k"></div></div>
+<div>
+<div class="eqs"><div>g: <span class="vx">x</span> = <span class="v"><i>1</i><i>1</i><i>2</i></span> + t · <span class="v"><i>2</i><i>1</i><i>−1</i></span></div><div>h: <span class="vx">x</span> = <span class="v"><i>2</i><i>1</i><i>−2</i></span> + s · <span class="v"><i>1</i><i id="fk-c" style="color:var(--red)">k</i><i>3</i></span></div></div>
+<label for="fk">k = <b id="fk-v" style="color:var(--red)"></b></label>
+<input type="range" id="fk" min="-3" max="4" step="0.5" value="-2">
+<div id="fk-out"></div>
+</div>
+</div>
+<div class="grid3">
+<div class="rule"><b>Orthogonal</b><p>Skalarprodukt der Richtungsvektoren = 0 setzen und nach k auflösen.</p></div>
+<div class="rule"><b>Parallel</b><p><span class="vx">v</span> = r · <span class="vx">u</span>: r aus einer vollständigen Zeile bestimmen, dann k aus der Zeile mit k.</p></div>
+<div class="trap"><b>Achtung</b><p>Orthogonale Richtungsvektoren heißen noch nicht, dass sich die Geraden schneiden. Sie können auch windschief sein. Den Schnittpunkt musst du extra durch Gleichsetzen prüfen.</p></div>
+</div>
+<div class="card">
+<h3>Musterlösung: k so, dass g ⟂ h, dann Schnittpunkt</h3>
+<div class="rows"><div>u · v = 2·1 + 1·k + (−1)·3 = 0</div><div>k − 1 = 0 → <b>k = 1</b></div></div>
+<p>Gleichsetzen mit k = 1:</p>
+<div class="rows"><div>I: 1 + 2t = 2 + s</div><div>II: 1 + t = 1 + s → t = s</div><div>in I: 1 + 2t = 2 + t → <b>t = 1</b>, also s = 1</div><div>Probe III: 2 − 1 = 1 und −2 + 3·1 = 1 ✓</div></div>
+<p class="res">t = 1 in g einsetzen: <b>S(3 | 2 | 1)</b></p>
+<h3 style="margin-top:20px">Musterlösung: k so, dass parallel</h3>
+<p>g wie oben, h₂: <span class="vx">x</span> = (0 | 4 | 1) + s · (4 | k | −2)</p>
+<div class="rows"><div>I: 4 = r · 2 → r = 2</div><div>III: −2 = r · (−1) → r = 2 ✓</div><div>II: k = r · 1 = <b>2</b></div><div>Punktprobe (0 | 4 | 1) auf g: t = −0,5 aus I, t = 3 aus II → liegt nicht drauf</div></div>
+<p class="res">Für k = 2 sind g und h₂ <b>echt parallel</b>.</p>
+</div>
+<div class="prac" id="pr-fehl"><h3>Fehlende Zahl</h3></div>
+</section>
+
+<!-- RAUTE -->
+<section class="pn" id="p-raute">
+<h2>Dreieck &amp; Raute</h2>
+<p class="lead">Gleichschenklig heißt: zwei Seiten sind gleich lang. Eine Raute hat vier gleich lange Seiten. Klick dich durch die Schritte.</p>
+<div class="card two">
+<div><div class="fig" data-view="raute" data-yaw="2.45" data-pitch=".75" data-label="Dreieck ABC und Raute ABDC"></div></div>
+<div>
+<div class="m big" id="ra-q"></div>
+<div id="ra-steps"></div>
+</div>
+</div>
+<div class="grid3">
+<div class="rule"><b>Gleichschenklig begründen</b><p>Alle drei Seitenlängen ausrechnen. Zwei gleich → gleichschenklig. Die Ecke, in der sich die gleichen Seiten treffen, ist die Spitze.</p></div>
+<div class="rule"><b>Vierter Punkt für die Raute</b><p>Spitze A, gleiche Seiten AB und AC: D = B + <span class="vx">AC</span> = B + C − A. Raute ABDC.</p></div>
+<div class="trap"><b>Typischer Fehler</b><p>Von der falschen Ecke aus ergänzen. Nur von der Spitze aus wird es eine Raute, sonst ist es nur ein Parallelogramm.</p></div>
+</div>
+<div class="prac" id="pr-raute"><h3>Raute ergänzen</h3></div>
+</section>
+
+<!-- TEST -->
+<section class="pn" id="p-test">
+<h2>Test: bist du bereit?</h2>
+<p class="lead">12 Fragen quer durch alle Themen. Nach jeder Antwort siehst du die Erklärung.</p>
+<div id="quiz"></div>
+<div class="score"><span id="qs">0 von 12 richtig</span><button id="qr">Neu starten</button></div>
+</section>
+
+<footer>Erstellt als Lernhilfe. Alle Übungen werden zufällig erzeugt, du kannst also beliebig oft üben.</footer>
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]);
+const isZ=a=>a.every(x=>Math.abs(x)<1e-9);
+const par=(a,b)=>isZ(cross(a,b));
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const simp=v=>{const g=v.reduce((g,x)=>gcd(g,x),0)||1;let r=v.map(x=>x/g);const f=r.find(x=>x!==0);if(f<0)r=r.map(x=>-x||0);return r};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rv=(a,b)=>[ri(a,b),ri(a,b),ri(a,b)];
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+const fmt=x=>{if(Math.abs(x)<1e-9)return '0';if(Number.isInteger(x))return x<0?'−'+(-x):''+x;const r=Math.round(x*100)/100;return (r<0?'−':'')+String(Math.abs(r)).replace('.',',')};
+const fr=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;if(d===1)return fmt(n);return (n<0?'−':'')+`<span class="fq"><i>${Math.abs(n)}</i><i>${d}</i></span>`};
+const pf=x=>x<0?'('+fmt(x)+')':fmt(x);
+const V=v=>`<span class="v">${v.map(x=>`<i>${typeof x==='string'?x:fmt(x)}</i>`).join('')}</span>`;
+const vx=s=>`<span class="vx">${s}</span>`;
+const PT=(n,v)=>`${n}(${v.map(fmt).join(' | ')})`;
+const sq=s=>{const r=Math.round(Math.sqrt(s));return Math.abs(r*r-s)<1e-9?fmt(r):`√${fmt(s)} ≈ ${fmt(Math.sqrt(s))}`};
+const lin=(c,a,v)=>{if(!a)return fmt(c);const at=(Math.abs(a)===1?'':Math.abs(a))+v;if(!c)return (a<0?'−':'')+at;return fmt(c)+(a<0?' − ':' + ')+at};
+const tsl=(a,b)=>{let o='';if(a)o+=(a<0?'−':'')+(Math.abs(a)===1?'':Math.abs(a))+'t';if(b)o+=(o?(b<0?' − ':' + '):(b<0?'−':''))+(Math.abs(b)===1?'':Math.abs(b))+'s';return o||'0'};
+const lsum=(n,x='n')=>{let o='',f=true;n.forEach((c,i)=>{if(!c)return;const a=Math.abs(c),t=(a===1?'':a)+x+'₁₂₃'[i];o+=f?(c<0?'−':'')+t:(c<0?' − ':' + ')+t;f=false});return o||'0'};
+const cform=(n,d)=>{let o='',f=true;n.forEach((c,i)=>{if(!c)return;const a=Math.abs(c),t=(a===1?'':a)+'x'+'₁₂₃'[i];o+=f?(c<0?'−':'')+t:(c<0?' − ':' + ')+t;f=false});return o+' = '+fmt(d)};
+const dotS=(a,b)=>a.map((x,i)=>`${pf(x)}·${pf(b[i])}`).join(' + ')+' = '+fmt(dot(a,b));
+const num=s=>{s=(s||'').replace(/−/g,'-').replace(/,/g,'.').replace(/\s/g,'');if(!s)return NaN;if(s.includes('/')){const[p,q]=s.split('/');return +p/+q}return +s};
+const RN=['I','II','III'];
+const QB={3:[[1,2,2],[0,0,3]],5:[[0,3,4],[0,0,5]],7:[[2,3,6],[0,0,7]]};
+const quad=L=>{const b=[...pick(QB[L])];for(let i=2;i>0;i--){const j=ri(0,i);[b[i],b[j]]=[b[j],b[i]]}return b.map(x=>x*(Math.random()<.5?-1:1)||0)};
+
+/* ---------- 3D-Ansicht ---------- */
+const views={};
+function makeView(fig){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('role','img');svg.setAttribute('aria-label',fig.dataset.label||'3D-Koordinatensystem');
+  fig.prepend(svg);
+  const Y0=+(fig.dataset.yaw||.62),P0=+(fig.dataset.pitch||.36),S={yaw:Y0,pitch:P0,R:+(fig.dataset.r||6),items:[],spin:false};
+  const bar=document.createElement('div');bar.className='vbar';
+  bar.innerHTML='<span class="hand">zum Drehen ziehen</span><button class="b sm" data-v="l" aria-label="nach links drehen">⟲</button><button class="b sm" data-v="r" aria-label="nach rechts drehen">⟳</button><button class="b sm" data-v="u">kippen ↑</button><button class="b sm" data-v="d">kippen ↓</button><button class="b sm" data-v="0">zurück</button>';
+  fig.after(bar);
+  function draw(){
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+    const R=S.R,sc=Math.min(W,H)/(2*R*1.12),cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);
+    const P=p=>{const u=p[1]*cy-p[0]*sy,d=p[1]*sy+p[0]*cy,v=p[2]*cp-d*sp;return[W/2+sc*u,H/2-sc*v]};
+    const f=n=>n.toFixed(1);
+    const L=(a,b,c)=>{const A=P(a),B=P(b);return `<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(B[0])}" y2="${f(B[1])}" class="${c}"/>`};
+    const AH=(a,b,c)=>{const A=P(a),B=P(b),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,s=11;return `<polygon class="ah ${c}" points="${f(B[0])},${f(B[1])} ${f(B[0]-s*ux-s*.42*uy)},${f(B[1]-s*uy+s*.42*ux)} ${f(B[0]-s*ux+s*.42*uy)},${f(B[1]-s*uy-s*.42*ux)}"/>`};
+    const T=(p,t,c,dx=8,dy=-9)=>{const A=P(p);return `<text x="${f(A[0]+dx)}" y="${f(A[1]+dy)}" class="tl ${c}">${t}</text>`};
+    let bg='',mid='',top='';
+    ['x₁','x₂','x₃'].forEach((nm,i)=>{const e=[0,0,0];e[i]=1;bg+=L(mul(e,-R),[0,0,0],'axn')+L([0,0,0],mul(e,R),'ax')+AH(mul(e,R-1),mul(e,R),'axh');
+      for(let k=1;k<R;k++){const q=P(mul(e,k));bg+=`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="1.8" class="tk"/>`}
+      const q=P(mul(e,R+.75));bg+=`<text x="${f(q[0])}" y="${f(q[1]+5)}" text-anchor="middle" class="axl">${nm}</text>`});
+    for(const it of S.items){const c='k-'+(it.c||'b');
+      if(it.t==='plane'){const n=it.n,nn=dot(n,n),x0=it.at?add(it.at,mul(n,(it.d-dot(n,it.at))/nn)):mul(n,it.d/nn);
+        const ax=[0,1,2].sort((a,b)=>Math.abs(n[a])-Math.abs(n[b]))[0],e=[0,0,0];e[ax]=1;
+        let e1=cross(n,e);e1=mul(e1,1/len(e1));let e2=cross(n,e1);e2=mul(e2,1/len(e2));const k=it.size||R*.78;
+        const C=(a,b)=>add(x0,add(mul(e1,a*k),mul(e2,b*k)));
+        bg+=`<polygon class="pl ${c}" points="${[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>P(C(a,b)).map(f).join(',')).join(' ')}"/>`;
+        for(const a of[-.5,0,.5])bg+=L(C(a,-1),C(a,1),'pg '+c)+L(C(-1,a),C(1,a),'pg '+c);
+        if(it.label)bg+=T(C(.9,.9),it.label,c,4,-4);}
+      else if(it.t==='poly'){mid+=`<polygon class="po ${c}" points="${it.pts.map(p=>P(p).map(f).join(',')).join(' ')}"/>`}
+      else if(it.t==='line'){const p=it.p,u=it.u,B=R*1.05;let lo=-1e9,hi=1e9;
+        for(let i=0;i<3;i++){if(Math.abs(u[i])<1e-9){if(Math.abs(p[i])>B){lo=1;hi=0}}else{let a=(-B-p[i])/u[i],b=(B-p[i])/u[i];if(a>b)[a,b]=[b,a];lo=Math.max(lo,a);hi=Math.min(hi,b)}}
+        if(lo<hi){mid+=L(add(p,mul(u,lo)),add(p,mul(u,hi)),'ln '+c+(it.dash?' dsh':''));if(it.label)mid+=T(add(p,mul(u,lo+.9*(hi-lo))),it.label,c,8,16)}}
+      else if(it.t==='seg'||it.t==='vec'){mid+=L(it.a,it.b,'ln '+c+(it.dash?' dsh':'')+(it.thin?' thin':''));if(it.t==='vec')mid+=AH(it.a,it.b,c);if(it.label)mid+=T(add(it.a,mul(sub(it.b,it.a),.55)),it.label,c,8,-6)}
+      else if(it.t==='pt'){const A=P(it.p);top+=`<circle cx="${f(A[0])}" cy="${f(A[1])}" r="5.5" class="pt ${c}"/>`;if(it.label)top+=T(it.p,it.label,c)}
+    }
+    svg.innerHTML=bg+mid+top;
+  }
+  bar.addEventListener('click',e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(!v)return;S.spin=false;
+    if(v==='l')S.yaw+=.3;if(v==='r')S.yaw-=.3;if(v==='u')S.pitch=Math.min(1.45,S.pitch+.2);if(v==='d')S.pitch=Math.max(-.3,S.pitch-.2);if(v==='0'){S.yaw=Y0;S.pitch=P0}draw()});
+  let drag=null;
+  svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:e.pointerType==='mouse'};S.spin=false;try{svg.setPointerCapture(e.pointerId)}catch(_){}});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;S.yaw-=(e.clientX-drag.x)*.011;if(drag.m)S.pitch=Math.max(-.3,Math.min(1.45,S.pitch+(e.clientY-drag.y)*.011));drag.x=e.clientX;drag.y=e.clientY;draw()});
+  for(const ev of['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(ev,()=>{drag=null});
+  const ro=new ResizeObserver(draw);ro.observe(svg);
+  return{set(items){S.items=items;draw()},draw,spin(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;S.spin=true;const tick=()=>{if(!S.spin)return;if(svg.clientWidth){S.yaw+=.004;draw()}requestAnimationFrame(tick)};requestAnimationFrame(tick)}};
+}
+$$('.fig[data-view]').forEach(f=>{views[f.dataset.view]=makeView(f)});
+
+/* ---------- Bausteine ---------- */
+function practice(box,gen){
+  const head=box.innerHTML;let task;
+  const render=()=>{task=gen();
+    box.innerHTML=head+`<div class="m">${task.q}</div><div class="pf">${task.fields.map((f,i)=>`<label class="fld"><span>${f.l}</span>${f.opts?`<select data-i="${i}"><option value="">wählen</option>${f.opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input data-i="${i}" inputmode="decimal" autocomplete="off">`}</label>`).join('')}</div>
+    <div class="btnrow"><button class="b pri" data-a="check">Prüfen</button><button class="b" data-a="sol">Lösung zeigen</button><button class="b" data-a="new">Neue Aufgabe</button></div><div class="fb" aria-live="polite"></div><div class="sol" hidden>${task.sol}</div>`};
+  box.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+    if(a==='new')render();
+    if(a==='sol')$('.sol',box).hidden=false;
+    if(a==='check'){const els=$$('[data-i]',box),vals=els.map(x=>x.value.trim());let res;
+      if(task.check)res=task.check(vals);else{const oks=task.fields.map((f,i)=>f.opts?vals[i]===f.ans:near(num(vals[i]),f.ans));res={oks,ok:oks.every(Boolean)}}
+      els.forEach((x,i)=>{x.classList.toggle('ok',!!(res.oks&&res.oks[i]));x.classList.toggle('no',!!(res.oks&&!res.oks[i]))});
+      $('.fb',box).innerHTML=res.ok?`<p class="good">Richtig! ${res.msg||''}</p>`:`<p class="bad">Noch nicht ganz. ${res.msg||'Schau dir die roten Felder nochmal an.'}</p>`;
+      if(res.ok)$('.sol',box).hidden=false}});
+  render();
+}
+function stepper(box,steps,onStep){let n=1;const N=steps.length;
+  box.innerHTML=steps.map(s=>`<div class="stp">${s}</div>`).join('')+'<div class="btnrow"><button class="b pri" data-s="next"></button><button class="b" data-s="all">Alle Schritte</button><button class="b" data-s="reset">Von vorn</button></div>';
+  const upd=()=>{$$('.stp',box).forEach((s,i)=>{s.hidden=i>=n});const nb=$('[data-s=next]',box);nb.textContent=n<N?`Nächster Schritt (${n+1}/${N})`:'Fertig';nb.disabled=n>=N;onStep&&onStep(n)};
+  box.onclick=e=>{const a=e.target.closest('[data-s]')?.dataset.s;if(!a)return;if(a==='next'&&n<N)n++;if(a==='all')n=N;if(a==='reset')n=1;upd()};
+  upd();
+}
+function probe(X,P,u,tv){const vals=[];let ok=true,rows='';
+  for(let i=0;i<3;i++){if(u[i]===0){const e=X[i]===P[i];ok=ok&&e;rows+=`<div>${RN[i]}: ${fmt(X[i])} = ${fmt(P[i])} ${e?'✓':'✗ Widerspruch'}</div>`}
+    else{vals.push((X[i]-P[i])/u[i]);rows+=`<div>${RN[i]}: ${fmt(X[i])} = ${lin(P[i],u[i],tv)} → ${tv} = ${fr(X[i]-P[i],u[i])}</div>`}}
+  ok=ok&&vals.every(v=>near(v,vals[0]));
+  return{on:ok,html:`<div class="rows">${rows}</div><p class="${ok?'yes':'no'}">${ok?`Überall dasselbe ${tv} → der Punkt liegt drauf.`:`Kein gemeinsames ${tv} → der Punkt liegt nicht drauf.`}</p>`}}
+function ratioRows(a,b,na,nb){const r=[];for(let i=0;i<3;i++){if(a[i]===0)r.push(`<div>${RN[i]}: ${fmt(b[i])} = r · 0 ${b[i]===0?'✓ passt':'✗ geht nicht'}</div>`);else r.push(`<div>${RN[i]}: ${fmt(b[i])} = r · ${pf(a[i])} → r = ${fr(b[i],a[i])}</div>`)}return `<p>Gibt es ein r mit ${vx(nb)} = r · ${vx(na)}?</p><div class="rows">${r.join('')}</div>`}
+
+/* ---------- Tabs ---------- */
+const TABS=$$('nav button').map(b=>b.dataset.t);
+function show(t){if(!TABS.includes(t))t='start';$$('section.pn').forEach(s=>s.classList.toggle('on',s.id==='p-'+t));$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));const nb=$(`nav [data-t="${t}"]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'})}
+$('nav').addEventListener('click',e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;location.hash=t;const nav=$('nav');if(window.scrollY>nav.offsetTop)window.scrollTo({top:nav.offsetTop})});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]')?.dataset.go;if(g){location.hash=g;window.scrollTo({top:$('nav').offsetTop})}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* ---------- Start ---------- */
+views.hero.set([{t:'plane',n:[1,1,2],d:4,at:[1,1,1],c:'b',label:'E'},{t:'line',p:[1,1,1],u:[1,-1,2],c:'r',label:'g'},{t:'line',p:[0,-3,4],u:[1,1,-1],c:'a',label:'h'},{t:'pt',p:[1,1,1],c:'r',label:'S'}]);
+views.hero.spin();
+
+/* ---------- Werkzeugkasten ---------- */
+function updGrund(){const A=[0,1,2].map(i=>num($('#ga'+i).value)||0),B=[0,1,2].map(i=>num($('#gb'+i).value)||0),ab=sub(B,A),s=dot(ab,ab),M=mul(add(A,B),.5);
+  $('#g-out').innerHTML=`<div class="m">${vx('AB')} = B − A = ${V(B)} − ${V(A)} = <b style="color:var(--green)">${V(ab)}</b></div>
+  <div class="m">|${vx('AB')}| = √(${ab.map(x=>pf(x)+'²').join(' + ')}) = √${fmt(s)} <b>${Number.isInteger(Math.sqrt(s))?'= '+fmt(Math.sqrt(s)):'≈ '+fmt(Math.sqrt(s))}</b></div>
+  <div class="m">M = ½ · (A + B) = <b style="color:var(--red)">${PT('M',M).slice(1)}</b></div>`;
+  views.grund.set([{t:'vec',a:A,b:B,c:'g',label:'AB'},{t:'pt',p:A,c:'b',label:'A'},{t:'pt',p:B,c:'b',label:'B'},{t:'pt',p:M,c:'r',label:'M'}])}
+$$('#p-grund .pin input').forEach(i=>i.addEventListener('input',updGrund));updGrund();
+practice($('#pr-grund'),()=>{const A=rv(-2,3),ab=quad(pick([3,3,5,7])),B=add(A,ab),L=len(ab);
+  return{q:`Gegeben sind ${PT('A',A)} und ${PT('B',B)}. Berechne ${vx('AB')} und die Länge |${vx('AB')}|.`,
+  fields:[{l:'AB: 1. Zeile',ans:ab[0]},{l:'2. Zeile',ans:ab[1]},{l:'3. Zeile',ans:ab[2]},{l:'Länge',ans:L}],
+  sol:`<div class="m">${vx('AB')} = ${V(B)} − ${V(A)} = ${V(ab)}</div><div class="m">|${vx('AB')}| = √(${ab.map(x=>pf(x)+'²').join(' + ')}) = √${fmt(L*L)} = ${fmt(L)}</div>`}});
+
+/* ---------- Geraden ---------- */
+const GA=[1,-2,1],GB=[3,1,3],GU=sub(GB,GA);
+$('#ger-A').innerHTML=V(GA);$('#ger-u').innerHTML=V(GU);
+function updGer(){const t=+$('#gt').value,X=add(GA,mul(GU,t));$('#gt-v').textContent=fmt(t);
+  $('#ger-out').innerHTML=`<div class="m">X = ${V(GA)} + ${fmt(t)} · ${V(GU)} = <b style="color:var(--red)">${V(X)}</b></div>`;
+  views.ger.set([{t:'line',p:GA,u:GU,c:'b',label:'g'},{t:'vec',a:GA,b:GB,c:'g',label:'u'},{t:'pt',p:GA,c:'b',label:'A'},{t:'pt',p:GB,c:'b',label:'B'},{t:'pt',p:X,c:'r',label:'X'}])}
+$('#gt').addEventListener('input',updGer);updGer();
+practice($('#pr-ger'),()=>{let A,B,u;do{A=rv(-3,3);u=rv(-3,3)}while(isZ(u));B=add(A,u);
+  return{q:`Stelle eine Gleichung der Geraden g durch ${PT('A',A)} und ${PT('B',B)} auf.`,
+  fields:[{l:'Stütz 1'},{l:'Stütz 2'},{l:'Stütz 3'},{l:'Richtung 1'},{l:'Richtung 2'},{l:'Richtung 3'}],
+  check:v=>{const n=v.map(num);if(n.some(isNaN))return{ok:false,msg:'Bitte alle sechs Felder ausfüllen.'};const p=n.slice(0,3),w=n.slice(3),okW=!isZ(w)&&par(w,u),okP=par(sub(p,A),u);
+    return{ok:okW&&okP,oks:[okP,okP,okP,okW,okW,okW],msg:okW&&okP?'Deine Gleichung beschreibt genau die Gerade durch A und B.':(!okP?'Der Stützvektor ist kein Punkt der Geraden. ':'')+(!okW?'Der Richtungsvektor ist kein Vielfaches von B − A.':'')}},
+  sol:`<div class="m">Richtung: ${vx('AB')} = ${V(B)} − ${V(A)} = ${V(u)}</div><div class="m big">g: ${vx('x')} = ${V(A)} + t · ${V(u)}</div><p style="color:var(--muted)">Auch richtig: B als Stützpunkt oder ein Vielfaches des Richtungsvektors.</p>`}});
+practice($('#pr-probe'),()=>{let A,u;do{A=rv(-3,3);u=rv(-3,3)}while(u.filter(x=>x).length<2);const t0=pick([-2,-1,2,3]);let P=add(A,mul(u,t0));const on=Math.random()<.5;if(!on){const i=ri(0,2);P=[...P];P[i]+=pick([-1,1])}
+  const pr=probe(P,A,u,'t');
+  return{q:`g: ${vx('x')} = ${V(A)} + t · ${V(u)}. Liegt ${PT('P',P)} auf g?`,fields:[{l:'Liegt P auf g?',opts:['ja','nein'],ans:pr.on?'ja':'nein'}],
+  sol:`<p>P mit g gleichsetzen und jede Zeile nach t auflösen:</p>${pr.html}`}});
+
+/* ---------- Ebenen ---------- */
+let EB={A:[1,0,2],B:[3,1,1],C:[0,2,3]};
+function ebRender(){const{A,B,C}=EB,u=sub(B,A),v=sub(C,A),raw=cross(u,v),n=simp(raw),d=dot(n,A),G=mul(add(add(A,B),C),1/3),nt=add(A,mul(n,2.4/len(n)));
+  $('#eb-q').innerHTML=`Ebene durch ${PT('A',A)}, ${PT('B',B)}, ${PT('C',C)}`;
+  $$('#eb-in input').forEach(i=>{i.value='';i.className=''});$('#eb-fb').innerHTML='';
+  const cr=[`${pf(u[1])}·${pf(v[2])} − ${pf(u[2])}·${pf(v[1])}`,`${pf(u[2])}·${pf(v[0])} − ${pf(u[0])}·${pf(v[2])}`,`${pf(u[0])}·${pf(v[1])} − ${pf(u[1])}·${pf(v[0])}`];
+  const steps=[
+   `<div class="stp-t">Schritt 1: Spannvektoren</div><div class="m">${vx('u')} = ${vx('AB')} = ${V(B)} − ${V(A)} = <b style="color:var(--green)">${V(u)}</b></div><div class="m">${vx('v')} = ${vx('AC')} = ${V(C)} − ${V(A)} = <b style="color:var(--amber)">${V(v)}</b></div>`,
+   `<div class="stp-t">Schritt 2: Parameterform</div><div class="m big">E: ${vx('x')} = ${V(A)} + r · ${V(u)} + s · ${V(v)}</div>`,
+   `<div class="stp-t">Schritt 3: Normalenvektor</div><p>${vx('n')} muss auf ${vx('u')} und ${vx('v')} senkrecht stehen, also beide Skalarprodukte 0:</p><div class="rows"><div>I: ${lsum(u)} = 0</div><div>II: ${lsum(v)} = 0</div></div><p>Eine Variable frei wählen und das LGS lösen. Schneller geht es mit dem Kreuzprodukt (falls ihr das hattet):</p><div class="m">${vx('n')} = ${vx('u')} × ${vx('v')} = ${V(cr)} = ${V(raw)}</div>${raw.some((x,i)=>x!==n[i])?`<div class="m">Kürzen erlaubt: ${vx('n')} = <b style="color:var(--red)">${V(n)}</b></div>`:''}<p>Probe: ${vx('n')}·${vx('u')} = ${dotS(n,u)} ✓ und ${vx('n')}·${vx('v')} = ${dotS(n,v)} ✓</p>`,
+   `<div class="stp-t">Schritt 4: Normalenform</div><div class="m big">E: ( ${vx('x')} − ${V(A)} ) · ${V(n)} = 0</div>`,
+   `<div class="stp-t">Schritt 5: Koordinatenform</div><p>Die Einträge von ${vx('n')} vor x₁, x₂, x₃ schreiben. d durch Einsetzen von A: d = ${dotS(n,A)}</p><div class="m big"><b>E: ${cform(n,d)}</b></div><p>Probe mit B: ${dotS(n,B)} ✓ und C: ${dotS(n,C)} ✓</p>`];
+  stepper($('#eb-steps'),steps,k=>{const it=[];if(k>=2)it.push({t:'plane',n,d,at:G,c:'b',label:'E'});if(k>=1)it.push({t:'vec',a:A,b:B,c:'g',label:'u'},{t:'vec',a:A,b:C,c:'a',label:'v'});if(k>=3)it.push({t:'vec',a:A,b:nt,c:'r',label:'n'});it.push({t:'pt',p:A,c:'b',label:'A'},{t:'pt',p:B,c:'b',label:'B'},{t:'pt',p:C,c:'b',label:'C'});views.eb.set(it)});
+  EB.n=n;EB.d=d}
+$('#eb-new').addEventListener('click',()=>{for(;;){const A=rv(-2,3),B=rv(-2,3),C=rv(-2,3),n=simp(cross(sub(B,A),sub(C,A)));if(isZ(n)||Math.max(...n.map(Math.abs))>9||Math.abs(dot(n,A))>25)continue;EB={A,B,C};break}ebRender()});
+$('#eb-chk').addEventListener('click',()=>{const m=[0,1,2].map(i=>num($('#ebn'+i).value)),dd=num($('#ebd').value),fb=$('#eb-fb');
+  if(m.some(isNaN)||isNaN(dd)){fb.innerHTML='<p class="bad">Bitte alle vier Felder ausfüllen.</p>';return}
+  const okN=!isZ(m)&&par(m,EB.n),j=EB.n.findIndex(x=>x!==0),r=okN?m[j]/EB.n[j]:NaN,okD=okN&&near(dd,r*EB.d);
+  $$('#eb-in input').forEach((x,i)=>{const ok=i<3?okN:okD;x.classList.toggle('ok',ok);x.classList.toggle('no',!ok)});
+  fb.innerHTML=okN&&okD?'<p class="good">Richtig! Deine Koordinatenform stimmt.</p>':!okN?'<p class="bad">Der Normalenvektor passt noch nicht. Prüfe mit dem Skalarprodukt, ob er auf beiden Spannvektoren senkrecht steht.</p>':'<p class="bad">Normalenvektor stimmt, aber d nicht. Setz Punkt A ein.</p>'});
+ebRender();
+
+/* ---------- Lagebeziehungen ---------- */
+const CL={schneiden:'schneiden sich',parallel:'echt parallel',identisch:'identisch',windschief:'windschief',liegt:'g liegt in E'};
+function genGG(type){for(let k=0;k<500;k++){const u=rv(-3,3);if(isZ(u))continue;let P,Q,w;
+  if(type==='schneiden'){w=rv(-3,3);if(isZ(w)||par(u,w))continue;const S=rv(-2,3),t0=pick([-2,-1,1,2]),s0=pick([-2,-1,1,2]);P=sub(S,mul(u,t0));Q=sub(S,mul(w,s0))}
+  else if(type==='windschief'){w=rv(-3,3);if(isZ(w)||par(u,w))continue;P=rv(-3,3);Q=add(P,rv(-3,3));if(dot(cross(u,w),sub(Q,P))===0)continue}
+  else{w=mul(u,pick([-2,-1,2,3]));P=rv(-3,3);if(type==='identisch')Q=add(P,mul(u,pick([-2,-1,1,2])));else{const o=rv(-2,2);if(par(o,u))continue;Q=add(P,o)}}
+  if([...P,...Q].some(x=>Math.abs(x)>8)||w.some(x=>Math.abs(x)>9))continue;return{P,u,Q,w}}}
+function solveGG(P,u,Q,w){let h=`<div class="stp-t">1. Richtungsvektoren vergleichen</div>${ratioRows(u,w,'u','v')}`;
+  if(par(u,w)){h+=`<p class="yes">Überall dasselbe r → die Richtungsvektoren sind parallel.</p><div class="stp-t">2. Punktprobe: liegt Q${PT('',Q)} auf g?</div>`;const pp=probe(Q,P,u,'t');h+=pp.html;
+    return pp.on?{case:'identisch',path:['gg1','gg2','ggI'],html:h+`<p class="res">Q liegt auf g → <b>g und h sind identisch</b> (dieselbe Gerade).</p>`}:{case:'parallel',path:['gg1','gg2','ggP'],html:h+`<p class="res">Q liegt nicht auf g → <b>g und h sind echt parallel</b>.</p>`}}
+  h+=`<p class="no">Kein gemeinsames r → nicht parallel. Also gleichsetzen.</p><div class="stp-t">2. Gleichsetzen: g = h</div><div class="rows">${[0,1,2].map(i=>`<div>${RN[i]}: ${lin(P[i],u[i],'t')} = ${lin(Q[i],w[i],'s')}</div>`).join('')}</div>`;
+  let i=0,j=1,det=0;for(const[a,b]of[[0,1],[0,2],[1,2]]){det=u[a]*(-w[b])+w[a]*u[b];if(det){i=a;j=b;break}}
+  const c1=Q[i]-P[i],c2=Q[j]-P[j],tn=c1*(-w[j])+w[i]*c2,sn=u[i]*c2-c1*u[j],k=3-i-j;
+  h+=`<p>t und s nach links, Zahlen nach rechts:</p><div class="rows"><div>${RN[i]}: ${tsl(u[i],-w[i])} = ${fmt(c1)}</div><div>${RN[j]}: ${tsl(u[j],-w[j])} = ${fmt(c2)}</div></div><p>${RN[i]} und ${RN[j]} lösen (Additions- oder Einsetzungsverfahren): <b>t = ${fr(tn,det)}</b>, <b>s = ${fr(sn,det)}</b></p>`;
+  const lhs=P[k]*det+u[k]*tn,rhs=Q[k]*det+w[k]*sn;
+  h+=`<div class="stp-t">3. Probe in ${RN[k]}</div><p>${RN[k]}: links ${lin(P[k],u[k],'t')} = ${fr(lhs,det)}, rechts ${lin(Q[k],w[k],'s')} = ${fr(rhs,det)} → ${lhs===rhs?'<span class="yes">stimmt ✓</span>':'<span class="no">Widerspruch ✗</span>'}</p>`;
+  if(lhs===rhs){const Sn=[0,1,2].map(m=>P[m]*det+u[m]*tn);return{case:'schneiden',S:Sn.map(x=>x/det),path:['gg1','gg3','ggS'],html:h+`<p class="res">Das LGS ist lösbar → <b>g und h schneiden sich</b>. t in g einsetzen: <b>S(${Sn.map(x=>fr(x,det)).join(' | ')})</b></p>`}}
+  return{case:'windschief',path:['gg1','gg3','ggW'],html:h+`<p class="res">Nicht parallel und keine Lösung → <b>g und h sind windschief</b> (sie gehen aneinander vorbei).</p>`}}
+function genGE(type){for(;;){const n=rv(-3,3);if(n.filter(x=>x).length<2)continue;const S=rv(-2,3),d=dot(n,S);let P,u;
+  if(type==='schneiden'){u=rv(-3,3);if(dot(n,u)===0)continue;P=sub(S,mul(u,pick([-2,-1,1,2])))}
+  else{u=simp(cross(n,rv(-2,2)));if(isZ(u)||Math.max(...u.map(Math.abs))>5)continue;P=type==='liegt'?S:add(S,mul(n,pick([-1,1])))}
+  if(P.some(x=>Math.abs(x)>8)||Math.abs(d)>20)continue;return{n,d,P,u,S}}}
+function solveGE(n,d,P,u){const A=dot(n,P),B=dot(n,u);
+  let h=`<div class="stp-t">1. g in E einsetzen</div><p>Für x₁, x₂, x₃ die Zeilen von g einsetzen:</p><div class="rows"><div>${n.map((c,i)=>c?`${pf(c)} · (${lin(P[i],u[i],'t')})`:'').filter(Boolean).join(' + ')} = ${fmt(d)}</div><div>${lin(A,B,'t')} = ${fmt(d)}</div></div>`;
+  if(B){const Sn=[0,1,2].map(i=>P[i]*B+u[i]*(d-A));return{case:'schneiden',S:Sn.map(x=>x/B),path:['ge1','geS'],html:h+`<p>Nach t auflösen: ${fmt(B)}t = ${fmt(d-A)} → <b>t = ${fr(d-A,B)}</b></p><p class="res">Genau eine Lösung → <b>g schneidet E</b>. t in g einsetzen: <b>S(${Sn.map(x=>fr(x,B)).join(' | ')})</b></p>`}}
+  h+=`<p>Das t fällt weg, weil ${vx('n')}·${vx('u')} = ${dotS(n,u)}. Übrig bleibt ${fmt(A)} = ${fmt(d)}.</p>`;
+  return A===d?{case:'liegt',path:['ge1','geL'],html:h+`<p class="res">Immer wahr (für jedes t) → <b>g liegt in E</b>.</p>`}:{case:'parallel',path:['ge1','geP'],html:h+`<p class="res">Falsche Aussage → kein Punkt passt → <b>g ist echt parallel zu E</b>.</p>`}}
+function genEE(type){for(;;){const n1=rv(-3,3);if(n1.filter(x=>x).length<2)continue;const S1=rv(-2,2),d1=dot(n1,S1);let n2,d2;
+  if(type==='schneiden'){n2=rv(-3,3);if(n2.filter(x=>x).length<2||par(n1,n2))continue;d2=dot(n2,rv(-2,2))}
+  else{const r=pick([-2,-1,2]);n2=mul(n1,r);d2=type==='identisch'?r*d1:r*d1+pick([-4,-2,3,5])}
+  return{n1,d1,n2,d2,S1}}}
+function solveEE(n1,d1,n2,d2,S1){let h=`<div class="stp-t">1. Normalenvektoren vergleichen</div><div class="m">${vx('n')}₁ = ${V(n1)}, ${vx('n')}₂ = ${V(n2)}</div>${ratioRows(n1,n2,'n₁','n₂')}`;
+  if(par(n1,n2)){const l=dot(n2,S1);h+=`<p class="yes">Überall dasselbe r → die Ebenen sind parallel oder identisch.</p><div class="stp-t">2. Punkt von E₁ in E₂ einsetzen</div><p>${PT('P',S1)} liegt in E₁. In E₂: ${dotS(n2,S1)} ${l===d2?'=':'≠'} ${fmt(d2)}</p>`;
+    return l===d2?{case:'identisch',path:['ee1','ee2','eeI'],html:h+`<p class="res">Stimmt → <b>E₁ und E₂ sind identisch</b> (die eine Gleichung ist ein Vielfaches der anderen).</p>`}:{case:'parallel',path:['ee1','ee2','eeP'],html:h+`<p class="res">Stimmt nicht → <b>E₁ und E₂ sind echt parallel</b>.</p>`}}
+  const c=simp(cross(n1,n2));return{case:'schneiden',path:['ee1','eeS'],html:h+`<p class="no">Kein gemeinsames r → nicht parallel.</p><p class="res">→ <b>E₁ und E₂ schneiden sich in einer Geraden</b>.</p><p style="color:var(--muted)">Zusatz: Die Schnittgerade hat die Richtung ${vx('n')}₁ × ${vx('n')}₂, gekürzt ${V(c)}.</p>`}}
+const LM={
+ gg:{cases:['schneiden','parallel','identisch','windschief'],gen:genGG,solve:o=>solveGG(o.P,o.u,o.Q,o.w),
+   show:o=>`<div>g: ${vx('x')} = ${V(o.P)} + t · ${V(o.u)}</div><div>h: ${vx('x')} = ${V(o.Q)} + s · ${V(o.w)}</div>`,
+   items:(o,r)=>{const it=[{t:'line',p:o.P,u:o.u,c:'b',label:'g'},{t:'line',p:o.Q,u:o.w,c:'a',label:'h',dash:r.case==='identisch'},{t:'pt',p:o.P,c:'b',label:'P'},{t:'pt',p:o.Q,c:'a',label:'Q'}];if(r.S)it.push({t:'pt',p:r.S,c:'r',label:'S'});return it}},
+ ge:{cases:['schneiden','parallel','liegt'],gen:genGE,solve:o=>solveGE(o.n,o.d,o.P,o.u),
+   show:o=>`<div>g: ${vx('x')} = ${V(o.P)} + t · ${V(o.u)}</div><div>E: ${cform(o.n,o.d)}</div>`,
+   items:(o,r)=>{const it=[{t:'plane',n:o.n,d:o.d,at:r.S||o.P,c:'b',label:'E'},{t:'line',p:o.P,u:o.u,c:'r',label:'g'}];if(r.S)it.push({t:'pt',p:r.S,c:'r',label:'S'});return it}},
+ ee:{cases:['schneiden','parallel','identisch'],gen:genEE,solve:o=>solveEE(o.n1,o.d1,o.n2,o.d2,o.S1),
+   show:o=>`<div>E₁: ${cform(o.n1,o.d1)}</div><div>E₂: ${cform(o.n2,o.d2)}</div>`,
+   items:o=>[{t:'plane',n:o.n1,d:o.d1,at:o.S1,c:'b',label:'E₁'},{t:'plane',n:o.n2,d:o.d2,at:o.S1,c:'a',label:'E₂'}]}};
+let lmode='gg',cur=null;
+function flowMark(path){$$('.flow .fn').forEach(x=>x.classList.toggle('on',path.includes(x.id)))}
+function lTask(type,reveal){const M=LM[lmode];const o=M.gen(type||pick(M.cases)),r=M.solve(o);cur={o,r};
+  $('#ltask').innerHTML=`<p style="font-weight:500;margin:6px 0">${reveal?'Beispiel: '+CL[r.case]:'Untersuche die gegenseitige Lage:'}</p><div class="eqs">${M.show(o)}</div>`;
+  $('#lguess').innerHTML=reveal?'':`<p style="margin:12px 0 0">Rechne auf Papier und tipp dann dein Ergebnis:</p><div class="btnrow">${M.cases.map(c=>`<button class="b" data-g="${c}">${CL[c]}</button>`).join('')}</div>`;
+  $('#lfb').innerHTML='';$('#lsol').innerHTML=r.html;reveal?lReveal():( $('#lsol').hidden=true,flowMark([]),views.lage.set([]),$('#lhint').hidden=false)}
+function lReveal(){$('#lsol').hidden=false;flowMark(cur.r.path);views.lage.set(LM[lmode].items(cur.o,cur.r));$('#lhint').hidden=true}
+function lMode(m){lmode=m;$$('#lmode .b').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$$('.flow').forEach(f=>{f.hidden=f.dataset.f!==m});
+  $('#lcases').innerHTML=`<button class="b pri" data-x="task">Übungsaufgabe</button>`+LM[m].cases.map(c=>`<button class="b" data-x="${c}">Beispiel: ${CL[c]}</button>`).join('');lTask(null,false)}
+$('#lmode').addEventListener('click',e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(m)lMode(m)});
+$('#lcases').addEventListener('click',e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;x==='task'?lTask(null,false):lTask(x,true)});
+$('#lguess').addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(!g)return;const ok=g.dataset.g===cur.r.case;
+  $$('#lguess [data-g]').forEach(b=>{b.disabled=true;if(b.dataset.g===cur.r.case)b.classList.add('on')});
+  $('#lfb').innerHTML=ok?'<p class="good">Richtig! Hier der komplette Rechenweg:</p>':`<p class="bad">Leider nicht. Richtig ist: ${CL[cur.r.case]}. Schau dir den Rechenweg an:</p>`;lReveal()});
+lMode('gg');
+
+/* ---------- Fehlende Zahl ---------- */
+const FP=[1,1,2],FU=[2,1,-1],FQ=[2,1,-2];
+function updF(){const k=+$('#fk').value,w=[1,k,3],d=dot(FU,w),pl=par(FU,w),cut=!pl&&Math.abs(dot(cross(FU,w),sub(FQ,FP)))<1e-9;$('#fk-v').textContent=fmt(k);
+  $('#fk-out').innerHTML=`<div class="m">${vx('u')} · ${vx('v')} = 2·1 + 1·${pf(k)} + (−1)·3 = <b>${fmt(d)}</b></div><div class="chips"><span class="chip ${d===0?'good':'bad'}">orthogonal<b>${d===0?'ja':'nein'}</b></span><span class="chip ${cut?'good':'bad'}">Schnittpunkt<b>${cut?'S(3 | 2 | 1)':'keiner (windschief)'}</b></span></div>`;
+  const it=[{t:'line',p:FP,u:FU,c:'b',label:'g'},{t:'line',p:FQ,u:w,c:'a',label:'h'}];
+  if(cut){const S=[3,2,1],a=mul(FU,.7/len(FU)),b=mul(w,.7/len(w));it.push({t:'seg',a:add(S,a),b:add(add(S,a),b),c:'r',thin:1},{t:'seg',a:add(S,b),b:add(add(S,a),b),c:'r',thin:1},{t:'pt',p:S,c:'r',label:'S'})}
+  views.fehl.set(it)}
+$('#fk').addEventListener('input',updF);updF();
+practice($('#pr-fehl'),()=>{if(Math.random()<.6){for(;;){const i=ri(0,2),rest=[0,1,2].filter(x=>x!==i),m=pick(rest),l=rest.find(x=>x!==m),k0=ri(-3,3),w=[0,0,0],u=[0,0,0];
+    w[i]=k0;w[m]=pick([-1,1]);w[l]=ri(-3,3);u[i]=pick([-2,-1,1,2]);u[l]=ri(-2,2);u[m]=-w[m]*(u[i]*k0+u[l]*w[l]);if(Math.abs(u[m])>6||isZ(w))continue;
+    const S=rv(-2,3),P=sub(S,mul(u,pick([-2,-1,1,2]))),Q=sub(S,mul(w,pick([-2,-1,1,2])));if([...P,...Q].some(x=>Math.abs(x)>9))continue;
+    const ws=w.map((x,j)=>j===i?'k':x),c=u[l]*w[l]+u[m]*w[m],sol=solveGG(P,u,Q,w);
+    return{q:`g: ${vx('x')} = ${V(P)} + t · ${V(u)}<br>h: ${vx('x')} = ${V(Q)} + s · ${V(ws)}<br>Bestimme k so, dass g und h orthogonal sind, und berechne dann den Schnittpunkt S.`,
+    fields:[{l:'k',ans:k0},{l:'S: x₁',ans:S[0]},{l:'x₂',ans:S[1]},{l:'x₃',ans:S[2]}],
+    sol:`<div class="stp-t">k bestimmen</div><div class="rows"><div>${vx('u')}·${vx('v')} = ${u.map((x,j)=>j===i?`${pf(x)}·k`:`${pf(x)}·${pf(w[j])}`).join(' + ')} = 0</div><div>${lin(c,u[i],'k')} = 0 → <b>k = ${fmt(k0)}</b></div></div><div class="stp-t">Schnittpunkt mit k = ${fmt(k0)}</div>${sol.html.replace(/^<div class="stp-t">1\..*?<p class="no">/s,'<p class="no">')}`}}}
+  for(;;){const u=rv(-3,3);const nzI=[0,1,2].filter(x=>u[x]);if(nzI.length<2)continue;const i=pick(nzI),r=pick([-2,-1,2,3]),w=mul(u,r),ws=w.map((x,j)=>j===i?'k':x),j=nzI.find(x=>x!==i);
+    return{q:`g: ${vx('x')} = ${V(rv(-3,3))} + t · ${V(u)}<br>h: ${vx('x')} = ${V(rv(-3,3))} + s · ${V(ws)}<br>Bestimme k so, dass die Richtungsvektoren parallel sind.`,
+    fields:[{l:'k',ans:w[i]}],sol:`<div class="rows"><div>${vx('v')} = r · ${vx('u')}</div><div>${RN[j]}: ${fmt(w[j])} = r · ${pf(u[j])} → r = ${fmt(r)}</div><div>${RN[i]}: k = r · ${pf(u[i])} = ${fmt(r)} · ${pf(u[i])} = <b>${fmt(w[i])}</b></div></div><p style="color:var(--muted)">Danach mit der Punktprobe prüfen, ob echt parallel oder identisch.</p>`}}});
+
+/* ---------- Dreieck & Raute ---------- */
+function rauteSol(pts){const N=['A','B','C'],sq2=(a,b)=>{const v=sub(pts[b],pts[a]);return dot(v,v)},vAB=sub(pts[1],pts[0]),vAC=sub(pts[2],pts[0]),vBC=sub(pts[2],pts[1]);
+  const L={AB:dot(vAB,vAB),AC:dot(vAC,vAC),BC:dot(vBC,vBC)};
+  const s=L.AB===L.AC?0:L.AB===L.BC?1:2,o=[0,1,2].filter(x=>x!==s),T=pts[s],X=pts[o[0]],Y=pts[o[1]],D=sub(add(X,Y),T),sN=N[s],xN=N[o[0]],yN=N[o[1]],e1=sN<xN?sN+xN:xN+sN,e2=sN<yN?sN+yN:yN+sN;
+  const vY=sub(Y,T),dg1=sub(D,T),dg2=sub(Y,X);
+  const lenRow=(nm,v)=>`<div>|${vx(nm)}| = √(${v.map(x=>pf(x)+'²').join(' + ')}) = ${sq(dot(v,v))}</div>`;
+  return{s,D,o,steps:[
+   `<div class="stp-t">Schritt 1: Seitenvektoren</div><div class="m">${vx('AB')} = ${V(vAB)}, ${vx('AC')} = ${V(vAC)}, ${vx('BC')} = ${V(vBC)}</div>`,
+   `<div class="stp-t">Schritt 2: Seitenlängen vergleichen</div><div class="rows">${lenRow('AB',vAB)}${lenRow('AC',vAC)}${lenRow('BC',vBC)}</div><p class="res">Begründung: Da |${vx(e1)}| = |${vx(e2)}| = ${sq(L[e1])} LE, ist das Dreieck ABC <b>gleichschenklig</b> mit der Spitze <b>${sN}</b>.</p>`,
+   `<div class="stp-t">Schritt 3: Vierten Punkt D konstruieren</div><p>Von ${xN} aus denselben Weg gehen wie von ${sN} nach ${yN}:</p><div class="m">D = ${xN} + ${vx(sN+yN)} = ${V(X)} + ${V(vY)} = <b style="color:var(--red)">${V(D)}</b></div><p>Die Raute heißt <b>${sN}${xN}D${yN}</b> (Ecken der Reihe nach).</p>`,
+   `<div class="stp-t">Schritt 4: Kontrolle</div><p>|${vx(xN+'D')}| = |${vx(sN+yN)}| und |${vx(yN+'D')}| = |${vx(sN+xN)}|, also sind alle vier Seiten ${sq(L[e1])} LE lang ✓</p><p>Bonus: Diagonalen ${vx(sN+'D')} · ${vx(xN+yN)} = ${dotS(dg1,dg2)} → senkrecht, typisch für Rauten ✓</p>`],
+   items:k=>{const it=[{t:'poly',pts,c:'b'}];if(k>=3)it.unshift({t:'poly',pts:[T,X,D,Y],c:'g'}),it.push({t:'vec',a:X,b:D,c:'g',dash:1,label:vx(sN+yN)});if(k>=4)it.push({t:'seg',a:T,b:D,c:'r',dash:1,thin:1},{t:'seg',a:X,b:Y,c:'r',dash:1,thin:1});N.forEach((n,i)=>it.push({t:'pt',p:pts[i],c:i===s&&k>=2?'r':'b',label:n}));if(k>=3)it.push({t:'pt',p:D,c:'r',label:'D'});return it}}}
+const RA=[[1,1,1],[3,3,2],[3,0,3]],rs=rauteSol(RA);
+$('#ra-q').innerHTML=`${PT('A',RA[0])}, ${PT('B',RA[1])}, ${PT('C',RA[2])}`;
+stepper($('#ra-steps'),rs.steps,k=>views.raute.set(rs.items(k)));
+practice($('#pr-raute'),()=>{for(;;){const L=pick([3,3,5,7]),a=quad(L);let b;do{b=quad(L)}while(par(a,b));if(near(len(sub(a,b)),L))continue;
+  const T=rv(-2,2),X=add(T,a),Y=add(T,b);if([...X,...Y].some(x=>Math.abs(x)>8))continue;const s=ri(0,2),pts=[];pts[s]=T;const o=[0,1,2].filter(x=>x!==s);pts[o[0]]=X;pts[o[1]]=Y;const r=rauteSol(pts);
+  return{q:`Dreieck mit ${PT('A',pts[0])}, ${PT('B',pts[1])}, ${PT('C',pts[2])}. Zeige, dass es gleichschenklig ist, und bestimme D so, dass eine Raute entsteht.`,
+  fields:[{l:'Spitze',opts:['A','B','C'],ans:'ABC'[r.s]},{l:'D: x₁',ans:r.D[0]},{l:'x₂',ans:r.D[1]},{l:'x₃',ans:r.D[2]}],sol:r.steps.join('')}}});
+
+/* ---------- Test ---------- */
+const QZ=[
+ ['Was ist der Vektor AB für A(2 | 1 | 0) und B(5 | −1 | 4)?',['(3 | −2 | 4)','(−3 | 2 | −4)','(7 | 0 | 4)','(3 | 2 | 4)'],0,'B − A rechnen: 5−2 = 3, −1−1 = −2, 4−0 = 4.'],
+ ['Wie lang ist der Vektor (2 | −1 | 2)?',['5','3','9','√5'],1,'√(4 + 1 + 4) = √9 = 3.'],
+ ['u = (1 | 2 | 3) und v = (−2 | −4 | −6). Was gilt?',['parallel','orthogonal','weder noch','gleich lang'],0,'v = −2 · u in allen drei Zeilen, also parallel.'],
+ ['Das Skalarprodukt zweier Richtungsvektoren ist 0. Das heißt …',['die Geraden schneiden sich','die Richtungen stehen senkrecht','die Geraden sind parallel','die Geraden sind identisch'],1,'Skalarprodukt 0 heißt orthogonal. Ob sie sich schneiden, musst du extra prüfen.'],
+ ['Richtungsvektoren nicht parallel, das LGS beim Gleichsetzen hat keine Lösung. Die Geraden sind …',['echt parallel','identisch','windschief','orthogonal'],2,'Nicht parallel und kein Schnittpunkt heißt windschief.'],
+ ['Du setzt g in E ein und erhältst 0 = 0. Was folgt?',['g schneidet E','g ist echt parallel zu E','g liegt in E','Rechenfehler'],2,'Die Gleichung stimmt für jedes t, also liegt jeder Punkt von g in E.'],
+ ['Welcher Normalenvektor gehört zu E: 2x₁ − x₂ + 4x₃ = 7?',['(2 | −1 | 4)','(2 | 1 | 4)','(2 | −1 | 7)','(7 | 2 | −1)'],0,'Die Zahlen vor x₁, x₂, x₃ ablesen, mit Vorzeichen.'],
+ ['Liegt P(1 | 1 | 1) in E: 2x₁ − x₂ + 4x₃ = 7?',['ja','nein'],1,'Einsetzen: 2 − 1 + 4 = 5 ≠ 7.'],
+ ['Im Dreieck ABC ist |AB| = |AC|. Welcher Punkt D macht ABDC zur Raute?',['D = A + B + C','D = B + C − A','D = A + C − B','D = A + B − C'],1,'Spitze ist A, also D = B + AC = B + C − A.'],
+ ['Welche Gleichung beschreibt NICHT die Gerade durch A(1 | 0 | 2) und B(3 | 1 | 2)?',['x = (1 | 0 | 2) + t · (2 | 1 | 0)','x = (3 | 1 | 2) + t · (−4 | −2 | 0)','x = (1 | 0 | 2) + t · (3 | 1 | 2)','x = (5 | 2 | 2) + t · (2 | 1 | 0)'],2,'Hier wurde B selbst als Richtungsvektor genommen. Richtig wäre B − A = (2 | 1 | 0).'],
+ ['Ebene mit n = (1 | 2 | −1) durch P(2 | 0 | 3). Koordinatenform?',['x₁ + 2x₂ − x₃ = −1','x₁ + 2x₂ − x₃ = 5','2x₁ + 3x₃ = 0','x₁ + 2x₂ − x₃ = 1'],0,'d = 1·2 + 2·0 + (−1)·3 = −1.'],
+ ['u = (2 | k | 1), v = (1 | 3 | −5). Für welches k sind sie orthogonal?',['k = −1','k = 1','k = 3','k = 0'],1,'2·1 + 3k + 1·(−5) = 0 → 3k − 3 = 0 → k = 1.']];
+let qsc=0,qdone=0;
+function quiz(){qsc=0;qdone=0;$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-q="${i}"><p class="qq">${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}</div><p class="why" hidden>${q[3]}</p></div>`).join('');$('#qs').textContent=`0 von ${QZ.length} richtig`}
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const c=b.closest('.q'),q=QZ[+c.dataset.q],j=+b.dataset.o;
+  $$('.opt',c).forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add('right')});if(j!==q[2])b.classList.add('wrong');else qsc++;qdone++;$('.why',c).hidden=false;
+  $('#qs').textContent=`${qsc} von ${QZ.length} richtig`+(qdone===QZ.length?(qsc>=10?' · Super, du bist bereit!':' · Schau dir die Themen mit Fehlern nochmal an.'):'')});
+$('#qr').addEventListener('click',quiz);quiz();
+}
+</script>
+</body>
+</html>
